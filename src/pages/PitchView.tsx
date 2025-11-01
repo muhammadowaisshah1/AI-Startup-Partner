@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
 import { ArrowLeft, Save, RefreshCw, Download, Share2, Loader2 } from "lucide-react";
+import { exportPitchToPDF } from "@/lib/pdfExport";
 
 interface PitchData {
   id: string;
@@ -129,7 +130,13 @@ const PitchView = () => {
   };
 
   const handleExportPDF = () => {
-    toast.info("PDF export coming soon!");
+    if (!pitch) return;
+    try {
+      exportPitchToPDF(pitch);
+      toast.success("PDF downloaded successfully!");
+    } catch (error) {
+      toast.error("Failed to export PDF");
+    }
   };
 
   if (isLoading) {
@@ -347,6 +354,17 @@ const PitchView = () => {
           </Card>
         )}
       </main>
+
+      <footer className="border-t bg-card/50 backdrop-blur-sm mt-12 py-8">
+        <div className="container mx-auto px-4 text-center space-y-2">
+          <p className="text-lg font-semibold text-foreground">
+            PitchCraft isn't just an app — it's a startup accelerator 💫
+          </p>
+          <p className="text-muted-foreground">
+            Through AI, students can shape their ideas and experience what it feels like to be professional founders.
+          </p>
+        </div>
+      </footer>
     </div>
   );
 };

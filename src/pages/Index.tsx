@@ -16,7 +16,7 @@ const Index = () => {
   }, [navigate]);
 
   return (
-    <div className="min-h-screen bg-gradient-hero">
+    <div className="min-h-screen bg-gradient-hero flex flex-col">
       <nav className="container mx-auto px-4 py-6 flex items-center justify-between">
         <div className="flex items-center gap-2 text-primary-foreground">
           <Sparkles className="w-8 h-8" />
@@ -27,7 +27,7 @@ const Index = () => {
         </Button>
       </nav>
 
-      <main className="container mx-auto px-4 py-20">
+      <main className="flex-1 container mx-auto px-4 py-20">
         <div className="max-w-4xl mx-auto text-center">
           <h1 className="text-5xl md:text-7xl font-bold text-primary-foreground mb-6 animate-fade-in">
             Tumhara AI Startup Partner
@@ -65,6 +65,17 @@ const Index = () => {
           </div>
         </div>
       </main>
+
+      <footer className="bg-card/50 backdrop-blur-sm py-8 border-t border-primary-foreground/10">
+        <div className="container mx-auto px-4 text-center space-y-2">
+          <p className="text-lg font-semibold text-primary-foreground">
+            PitchCraft isn't just an app — it's a startup accelerator 💫
+          </p>
+          <p className="text-primary-foreground/80">
+            Through AI, students can shape their ideas and experience what it feels like to be professional founders.
+          </p>
+        </div>
+      </footer>
     </div>
   );
 };

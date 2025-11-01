@@ -196,6 +196,17 @@ const SharedPitch = () => {
           <p>Generated with {pitch.language === "ur" ? "Roman Urdu" : "English"}</p>
         </div>
       </main>
+
+      <footer className="border-t bg-card/50 backdrop-blur-sm mt-12 py-8">
+        <div className="container mx-auto px-4 text-center space-y-2">
+          <p className="text-lg font-semibold text-foreground">
+            PitchCraft isn't just an app — it's a startup accelerator 💫
+          </p>
+          <p className="text-muted-foreground">
+            Through AI, students can shape their ideas and experience what it feels like to be professional founders.
+          </p>
+        </div>
+      </footer>
     </div>
   );
 };
