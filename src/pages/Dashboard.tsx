@@ -26,49 +26,58 @@ const Dashboard = () => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    const initAuth = async () => {
-      const { data: { session } } = await supabase.auth.getSession();
-      if (!session) {
-        // Clear all state when no session
-        setPitches([]);
-        setFilteredPitches([]);
-        setUser(null);
-        navigate("/auth");
-        return;
-      }
-      setUser(session.user);
-      fetchPitches();
-    };
-
-    initAuth();
-
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
+    // Subscribe to auth changes first
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
       if (!session) {
         // Clear all state on logout/session end
         setPitches([]);
         setFilteredPitches([]);
         setUser(null);
+        setSearchQuery("");
+        setIsLoading(false);
         navigate("/auth");
       } else {
-        // Clear previous data before loading new user's data
+        // Clear previous data and load new user's data
         setPitches([]);
         setFilteredPitches([]);
         setUser(session.user);
         setIsLoading(true);
-        // Fetch new user's data immediately
-        fetchPitches();
+        // Fetch new user's data filtered by active user id
+        fetchPitches(session.user.id);
       }
+    });
+
+    // Then check for an existing session
+    supabase.auth.getSession().then(({ data: { session } }) => {
+      if (!session) {
+        setPitches([]);
+        setFilteredPitches([]);
+        setUser(null);
+        setSearchQuery("");
+        setIsLoading(false);
+        navigate("/auth");
+        return;
+      }
+      setUser(session.user);
+      setIsLoading(true);
+      fetchPitches(session.user.id);
     });
 
     return () => subscription.unsubscribe();
   }, [navigate]);
 
-  const fetchPitches = async () => {
+  const fetchPitches = async (userId?: string) => {
     try {
-      const { data, error } = await supabase
+      let query: any = supabase
         .from("pitches")
         .select("id, startup_name, tagline, industry, language, created_at, share_token")
         .order("created_at", { ascending: false });
+
+      if (userId) {
+        query = query.eq("user_id", userId);
+      }
+
+      const { data, error } = await query;
 
       if (error) throw error;
       setPitches(data || []);
@@ -104,7 +113,7 @@ const Dashboard = () => {
       const { error } = await supabase.from("pitches").delete().eq("id", id);
       if (error) throw error;
       toast.success("Pitch deleted successfully");
-      fetchPitches();
+      fetchPitches(user?.id);
     } catch (error: any) {
       toast.error("Failed to delete pitch");
     }
