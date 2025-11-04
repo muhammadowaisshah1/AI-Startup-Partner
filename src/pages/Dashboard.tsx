@@ -54,10 +54,9 @@ const Dashboard = () => {
         setPitches([]);
         setFilteredPitches([]);
         setUser(session.user);
-        // Fetch new user's data
-        setTimeout(() => {
-          fetchPitches();
-        }, 0);
+        setIsLoading(true);
+        // Fetch new user's data immediately
+        fetchPitches();
       }
     });
 
