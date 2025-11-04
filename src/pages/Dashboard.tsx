@@ -29,6 +29,10 @@ const Dashboard = () => {
     const initAuth = async () => {
       const { data: { session } } = await supabase.auth.getSession();
       if (!session) {
+        // Clear all state when no session
+        setPitches([]);
+        setFilteredPitches([]);
+        setUser(null);
         navigate("/auth");
         return;
       }
@@ -40,9 +44,20 @@ const Dashboard = () => {
 
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
       if (!session) {
+        // Clear all state on logout/session end
+        setPitches([]);
+        setFilteredPitches([]);
+        setUser(null);
         navigate("/auth");
       } else {
+        // Clear previous data before loading new user's data
+        setPitches([]);
+        setFilteredPitches([]);
         setUser(session.user);
+        // Fetch new user's data
+        setTimeout(() => {
+          fetchPitches();
+        }, 0);
       }
     });
 
