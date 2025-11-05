@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Sparkles, Rocket, Zap, Target } from "lucide-react";
+import CinematicThemeSwitcher from "@/components/ui/cinematic-theme-switcher";
 
 const Index = () => {
   const navigate = useNavigate();
@@ -22,9 +23,12 @@ const Index = () => {
           <Sparkles className="w-8 h-8" />
           <span className="text-2xl font-bold">PitchCraft</span>
         </div>
-        <Button variant="secondary" onClick={() => navigate("/auth")}>
-          Get Started
-        </Button>
+        <div className="flex items-center gap-4">
+          <CinematicThemeSwitcher />
+          <Button variant="secondary" onClick={() => navigate("/auth")}>
+            Get Started
+          </Button>
+        </div>
       </nav>
 
       <main className="flex-1 container mx-auto px-4 py-20">
