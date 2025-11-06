@@ -35,6 +35,8 @@ const Index = () => {
         <div className="max-w-4xl mx-auto text-center">
           <h1 className="text-5xl md:text-7xl font-bold text-primary-foreground mb-6 animate-fade-in">
             Tumhara AI Startup Partner
+                          {/* Transform Your Startup Ideas Into Perfect Pitches */}
+
           </h1>
           <p className="text-xl md:text-2xl text-primary-foreground/90 mb-12 animate-fade-in">
             Create professional startup pitches in minutes with AI-powered generation
@@ -68,6 +70,20 @@ const Index = () => {
             </p>
           </div>
         </div>
+
+        
+        <section className="container mx-auto px-4 py-16 text-center">
+          <div className="max-w-2xl mx-auto bg-gradient-to-r from-primary/10 to-secondary/10 rounded-2xl p-12 border">
+            <h2 className="text-3xl font-bold mb-4">Ready to Build Your Pitch?</h2>
+            <p className="text-lg  mb-6 ">
+              Join students and aspiring founders who are shaping their ideas with AI
+            </p>
+            <Button size="lg" onClick={() => navigate('/auth')}>
+              Create Your First Pitch
+            </Button>
+          </div>
+        </section>
+
       </main>
 
       <footer className="bg-card/50 backdrop-blur-sm py-8 border-t border-primary-foreground/10">
